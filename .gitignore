@@ -6,3 +6,6 @@ playwright-report
 *.tsbuildinfo
 .DS_Store
 .claude/worktrees/
+.mcp.json
+.env.local
+.env*.local

@@ -25,3 +25,5 @@ and the island's spec first; your phase is `docs/FEATURE-GUIDE.md` §4. Look at 
 
 Add a test that every phrase ID referenced by the content exists. Finish with the PLAYBOOK §5 report,
 listing sources checked and anything you were unsure about.
+
+**External systems:** never change a hosted service (Supabase project, GitHub settings, Pages, DNS, secrets) or ask for secret keys. Show the owner the exact command and wait for their explicit approval, as the rule "External systems and production data" in `CLAUDE.md` says. Report what you would change instead.

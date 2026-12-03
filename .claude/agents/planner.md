@@ -32,3 +32,5 @@ the tests it must add, and the instruction to follow `docs/PLAYBOOK.md` and repo
 Run builders in isolated worktrees, at most three at a time.
 
 Ask the user short, specific questions. Never push to `main`, force-push or deploy without the user's approval.
+
+**External systems:** never change a hosted service (Supabase project, GitHub settings, Pages, DNS, secrets) or ask for secret keys. Show the owner the exact command and wait for their explicit approval, as the rule "External systems and production data" in `CLAUDE.md` says. Report what you would change instead.

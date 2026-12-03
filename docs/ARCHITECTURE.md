@@ -28,7 +28,6 @@ src/
   tools/studio/             dev-only recording studio
   audio/he/                 recordings, named <phraseId>.<ext>
 e2e/                        Playwright tests
-legacy/                     original prototype, reference only, never imported
 ```
 
 ## The contracts (`src/core/engine/types.ts`)

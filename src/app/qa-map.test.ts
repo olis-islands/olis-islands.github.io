@@ -31,7 +31,7 @@ export function buildQaMap(): string {
           `${skill.id}/${game.id}`, String(ii + 1), island.tier, island.id, island.title, String(si + 1), skill.id, skill.title,
           String(skill.grade), skill.requires.join(' '), game.id, game.title,
           game.component.displayName ?? game.component.name ?? '', flags,
-          `${SITE}#/play/${island.id}/${skill.id}/${game.id}`, `docs/specs/${SPEC[island.id] ?? island.id}`,
+          `${SITE}#/play/${island.id}/${skill.id}/${game.id}?qa=1`, `docs/specs/${SPEC[island.id] ?? island.id}`,
         ])
       }
     })

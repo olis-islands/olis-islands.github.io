@@ -7,6 +7,7 @@ import type { GameDef, IslandDef, SkillDef } from '../../core/engine/types'
 import { skillLeitner, type SprintOutcome } from '../../core/progress/progress'
 import { useStore } from '../../core/storage/store'
 import { Mascot } from '../../ui/Mascot'
+import { QaBadge, qaQuestionId, useQaMode } from '../qa'
 import { TopBar } from '../TopBar'
 
 // A timed sprint (DECISIONS D23): the child beats their own record. A calm bar empties, no ticking, no red;
@@ -25,6 +26,7 @@ export function scoreSentence(score: number): string {
 
 export function SprintRound({ island, skill, game }: { island: IslandDef; skill: SkillDef; game: GameDef }) {
   const seconds = game.sprint!.seconds
+  const qa = useQaMode()
   const recordSprint = useStore(s => s.recordSprint)
   const best = useStore(s => s.progress.records?.[`${skill.id}|${game.id}`] ?? 0)
   const [review] = useState(() =>
@@ -145,6 +147,7 @@ export function SprintRound({ island, skill, game }: { island: IslandDef; skill:
         <Game key={`${s.index}:${s.question.itemKey}`} question={s.question} aid={false} onAttempt={onAttempt} />
         <div className="fb" aria-live="polite">{shown !== null && `${phrases['app.sprint.answerWas']} ${shown}`}</div>
       </div>
+      {qa && <QaBadge id={qaQuestionId(skill.id, game.id, s.question.itemKey)} n={count + 1} />}
       <div style={{ marginTop: 16 }}>
         <Mascot mood="idle" speak={s.question.say} size={70} text={phrases['app.replay']} />
       </div>

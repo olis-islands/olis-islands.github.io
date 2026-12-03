@@ -33,7 +33,7 @@ When content changes, check new words the same way: WebSearch with `allowed_doma
 ## Small follow-ups
 
 - **Global dark-mode toggle:** one app-wide switch (system / light / dark) in the top bar or parents page, not per game. Today dark mode follows only the OS (`src/ui/theme.css`). QA tests it once per screen until then.
-- **QA question id:** rounds use `Math.random` (`PlayScreen.tsx`), 6 questions per round, with no id on screen, so a tester cannot name the exact question. Proposal: a `?qa=1` flag that shows the question's `itemKey` and a replayable seed. Needs planner approval (touches `src/app`).
+- **Schedule the QA routine** (`docs/specs/qa-automation.md`, D30): create it with the `schedule` skill after the user approves the spec and the sheet is shared with the tester.
 - **Oli help beyond clock and firewall:** the QA sheet collects `needs_oli_help` per game; decide from it (`docs/specs/oli-help.md`).
 
 - **Clock island, `clock.digital` (grade 3, user's choice 2026-11-10):** digital 12- and 24-hour time and durations in whole hours and minutes (new curriculum G3 p.18–19, docs/RESEARCH.md). A small spec addendum to `docs/specs/clock.md`, then one builder.

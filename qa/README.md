@@ -23,10 +23,14 @@ Tabs: `README`, `Tests` (the map in columns A to P plus the tester columns Q to 
    - audio: listen to every spoken instruction; if one is missing, cut off, wrong or read by the browser voice instead of a recording, set `audio_ok` to Problem and write the sentence or question in `audio_problem_where`;
    - `needs_oli_help`: Yes or Maybe if a child could get stuck and would benefit from a text-only help menu like the clock-setting pilot (`docs/specs/oli-help.md`);
    - Hebrew has correct nikud; the English island is left-to-right and spoken by the browser voice.
-4. Questions are drawn at random each round and the app shows no question id. Write what was on screen in `question_seen` (see BACKLOG: a QA flag that shows the question id is proposed).
+4. Questions are drawn at random each round. Links in `deep_link` end in `?qa=1`, which shows a badge like `QA 3/6 · clock.half/read#h:3:30` under each question (click to copy). Paste that id in `question_seen` and in every bug report. If the link sent you to the profile screen, create a profile once and open the link again.
 5. Record the result in the `Tests` tab on the game's row (`<skill>/<game>`). Statuses: Not run, Pass, Fail, Blocked. For a bug, put the key, the browser or device and what you saw in the notes or the bug link.
 
 ## Keeping it current (developers)
 
 - Adding, removing or renaming a game or skill → run `npm run qa:map` and commit `qa/test-map.csv`. `npm run check` fails until you do.
 - Git shows the added and removed keys. Append new keys to the sheet's `Tests` tab and update only the changed map columns (A to P) of existing rows, so the tester columns (Q to AB) are never overwritten.
+
+## Automation
+
+A scheduled routine keeps the sheet in sync and turns findings into BACKLOG items and draft fix PRs: see `docs/specs/qa-automation.md`.

@@ -46,6 +46,30 @@
       "Bash(./scripts/setup-pages.sh)",
       "Bash(node -p \"require\\('./node_modules/@playwright/test/package.json'\\).version\")",
       "Bash(gh run *)"
+    ],
+    "ask": [
+      "mcp__supabase__apply_migration",
+      "mcp__supabase__execute_sql",
+      "mcp__supabase__deploy_edge_function",
+      "mcp__supabase__create_edge_function_secret",
+      "mcp__supabase__create_branch",
+      "mcp__supabase__merge_branch",
+      "mcp__supabase__rebase_branch",
+      "mcp__supabase__reset_branch",
+      "mcp__supabase__delete_branch",
+      "mcp__supabase__create_notebook",
+      "mcp__supabase__delete_notebook",
+      "mcp__supabase__run_notebook",
+      "mcp__supabase__delete_feedback",
+      "Bash(*supabase* db push*)",
+      "Bash(*supabase* link*)",
+      "Bash(*supabase* *--linked*)",
+      "Bash(*supabase* secrets*)",
+      "Bash(*supabase* functions deploy*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh api * -X *)",
+      "Bash(gh api * --method *)"
     ]
   }
 }

@@ -120,7 +120,7 @@ T0 ✅ · T1d delivery (grade 1) ✅ PR #28 · T2 packets (grade 3) + retry (gra
 T4 name lookup + web (grade 5) ✅ PR #32 · T5 route (grade 3) ✅ PR #33 · T6 privacy (grade 6) ✅ PR #34 · T7 detective (grade 6) ✅ built · content review of T1d–T3 ✅ (fixes applied) · user play-test ⏳.
 
 ## Stage 9 – Accounts, sync and usage data 🟡 (D27, `docs/specs/accounts-sync.md`)
-T0 event log and fold ⬜ · **T1 backend schema, access rules, tests, statistics SQL ✅ built and tested locally; owner applies it to the hosted project** · T2 sign-in and sync engine ⬜ · T3 parents' area ⬜ · T4 daily email ⬜.
+T0 event log and fold ⬜ · **T1 backend schema, access rules, tests, statistics SQL ✅ built, tested and applied to the hosted project (2026-12-03)** · T2 sign-in and sync engine ⬜ · T3 parents' area ⬜ · T4 daily email ⬜.
 
 ## Classroom use 📝 spec drafted, waiting for approval
 

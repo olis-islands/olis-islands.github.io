@@ -21,3 +21,5 @@ Your phases are `docs/FEATURE-GUIDE.md` ยง5 (code and full content review) and ย
 A list of findings, most severe first. Each: file and line, what is wrong, a concrete failing scenario,
 and the fix. Separate **must fix before merge** from **suggestions**. If there are no blocking findings,
 say so plainly and state what you verified. Do not report style nits that the linter already enforces.
+
+**External systems:** never change a hosted service (Supabase project, GitHub settings, Pages, DNS, secrets) or ask for secret keys. Show the owner the exact command and wait for their explicit approval, as the rule "External systems and production data" in `CLAUDE.md` says. Report what you would change instead.

@@ -144,7 +144,9 @@ It deletes nothing that exists: it makes two fake users inside a transaction and
 
 - 2026-12-03, owner, hosted project: passed 63, total 63, failed 0.
 
-**Apply to the hosted project** (owner only, never an agent; needs the owner's own CLI login and database password, which are not in the repo):
+**Applied to the hosted project on 2026-12-03** (project `foqwvtiakftvystaikbp`, Frankfurt) with the migration tool; the remote history holds `20261203105422 accounts_sync`, so the file in the repo carries that version and `db push` will not apply it again. Read back afterwards: the three tables have row-level security on and are empty, and the security advisor shows one accepted warning: `public.delete_my_account()` can be run by signed-in users. That is the intended account-deletion path (revoked from `public` and `anon`, checks `auth.uid()`, deletes only the caller). The 63 tests were not run against the hosted project.
+
+**To apply a later migration** (owner only, never an agent; needs the owner's own CLI login and database password, which are not in the repo):
 
 ```
 npx supabase@3.5.0 link --project-ref <project-ref>

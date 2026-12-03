@@ -37,3 +37,5 @@ Run `git log -1 --oneline` and compare with the base commit named in your brief.
 (desktop and 390px, light and dark), you walked the PLAYBOOK self-review list, and you committed on
 `island/<name>/<task>`. Your final message is the PLAYBOOK §5 report: what you built, files, how verified,
 what is not done. Never claim something works without having run it.
+
+**External systems:** never change a hosted service (Supabase project, GitHub settings, Pages, DNS, secrets) or ask for secret keys. Show the owner the exact command and wait for their explicit approval, as the rule "External systems and production data" in `CLAUDE.md` says. Report what you would change instead.

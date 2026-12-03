@@ -119,6 +119,13 @@ references as permitted by D26. One PR per game or per two related games.
 T0 ✅ · T1d delivery (grade 1) ✅ PR #28 · T2 packets (grade 3) + retry (grade 4) ✅ PR #29 · T3 firewall (grade 4) + Oli's help ✅ PR #30 ·
 T4 name lookup + web (grade 5) ✅ PR #32 · T5 route (grade 3) ✅ PR #33 · T6 privacy (grade 6) ✅ PR #34 · T7 detective (grade 6) ✅ built · content review of T1d–T3 ✅ (fixes applied) · user play-test ⏳.
 
+## Classroom use 📝 spec drafted, waiting for approval
+
+`docs/specs/classroom.md` (D29): one shared computer, local only. The player is a group (picture + first names); progress
+belongs to the group; the teacher sets groups up once in Settings behind a PIN; a daily report with date and hours.
+P2 class mode (group profiles, picker, PIN, class device behaviour) → P3 reports (daily report, group summary, print/CSV,
+weekly export reminder). Replaces the earlier idea of class accounts on the server.
+
 ## Future – Suggest another game after five rounds ⬜
 
 After a child has played the same game five times in a row, a pop-up asks whether to switch to another game.

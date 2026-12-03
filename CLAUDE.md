@@ -41,6 +41,7 @@ computer-first with touch support.
 | Recording studio | ✅ dev-only | `#/studio` under `npm run dev`; saves into `src/audio/he/` (D12) without refreshing the studio when a take changes |
 | Hebrew letters island | ✅ built, ⏳ awaiting user play-test | 13 skills, 3 game components, 190 words; spec `docs/specs/hebrew-letters.md`; 0 of 324 phrases recorded |
 | Reading island | ✅ built, ⏳ awaiting user play-test | 11 skills (5 nikud signs, build, word/sentence reading, cloze, story order, 5 read-along books); spec `docs/specs/reading.md`; ~273 phrases to record |
+| Classroom use | 📝 draft, ⏳ awaiting spec approval | D29; spec `docs/specs/classroom.md`: one shared computer, groups as profiles, daily report; no implementation yet |
 | Accounts, sync and usage data | 📝 draft, ⏳ awaiting spec approval | D27; spec `docs/specs/accounts-sync.md`; no implementation yet |
 | Audio unlock | ✅ built, ⏳ awaiting phone/tablet test | A speaker button beside Oli on the first screen, and the first tap or key press anywhere unlocks sound silently (`src/app/AudioGate.tsx`, `unlockAudio` in `audio.ts`); no covering screen. An automatic instruction asked for before the tap is said after it. Plays through the iPhone silent switch via `audioSession`. E2E runs with autoplay allowed except `e2e/audio-gate.spec.ts` |
 | Shared pick UI | ✅ | `src/ui/pick/` — `PickGame`, `SayButton`, `Objects`, `PickQ` (D14) |

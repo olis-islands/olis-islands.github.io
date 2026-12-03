@@ -140,6 +140,14 @@ See D8 in `docs/DECISIONS.md`.
 - ✅ Educational content matches the ministry curriculum, with the source cited in the spec; the networks-island source exception is D26. Hebrew read by children carries correct nikud.
 - ⛔ Do not copy images, sounds or content from commercial products — only patterns and mechanics. Assets must be openly licensed and listed in `docs/CREDITS.md`.
 
+### External systems and production data (owner approval required)
+- ⛔ No agent changes anything outside this repo without the owner's explicit approval **for that exact action, in the current conversation**. This covers the hosted Supabase project (migrations, SQL, settings, auth, secrets, functions, branches), GitHub settings, Pages, DNS, billing and any other live service. A general "go ahead" or an earlier approval does not carry over.
+- ✅ Before asking, show the exact SQL, command or diff, and say what it changes and whether it can be undone. Apply it only after the owner replies "apply" (or equivalent) to that message. Destructive steps (drop, truncate, delete, reset, `--linked`, force) need a second, separate confirmation.
+- ✅ Read-only access is the default. The committed `.mcp.json` is read-only. Write mode is switched on locally and only for one task, then switched back. Write tools sit under `ask` in `.claude/settings.json`, so each call prompts.
+- ⛔ Agents never ask for, read or store secret keys (`sb_secret_`, `service_role`), the database password or tokens. Only the project URL and the publishable key may appear, and only in a git-ignored local file or a build variable.
+- ⛔ Agents never merge PRs (only the owner does, D20). Subagents have no write access to external systems: they report what they would change to the planner, who asks the owner.
+- ✅ Schema changes live as migration files in the repo, are reviewed in a PR, and are applied from `main` after the PR is merged.
+
 ### Decisions
 - ✅ Decisions that are costly to reverse get a short entry in `docs/DECISIONS.md`. Routine choices don't.
 - ⛔ Never rewrite an old entry; add a new one that replaces it.

@@ -51,7 +51,6 @@ computer-first with touch support.
 | Coding expansion (3–6) | ✅ merged, ⏳ awaiting user play-test | Eight skills; spec `docs/specs/coding-grade3-6.md`; PR #20 |
 | Networks island | ✅ built (9 of 9 games), ⏳ content review + play-test | Spec `docs/specs/networks.md` approved 2026-11-20 (D28). On the map (advanced group, 📡). Delivery (grade 1), packets and route (grade 3), retry and firewall (grade 4, firewall with Oli's help), name lookup and web request (grade 5), locked message (with a password safety line) and network detective (grade 6); original art, no core changes. Content review applied to all nine, with the owner's wording choices (2026-11-23). 102 new texts to record |
 | English island | ✅ built, ⏳ awaiting user play-test | 13 skills (Pre-A1 → early A1), English by browser voice (D17), Andika font, LTR; 16 Hebrew instructions to record | `comingSoon` stubs in `src/subjects/*/index.ts` |
-| Legacy prototype | 📦 `legacy/` | Reference only; delete once the user approves the clock island |
 | Hosting & CI/CD | ✅ set up | GitHub Pages at https://olis-islands.github.io/ (D20, D22). `.github/workflows/ci-cd.yml`: check + E2E on every PR, deploy on merge to `main`. One-time repo setup: `scripts/setup-pages.sh` |
 | Git | ✅ | Networks spec merged (PR #23). Networks games on stacked PRs: delivery #28, packets + retry #29, firewall #30, name lookup + web #32, route #33, privacy #34, detective on `island/networks/detective` |
 
@@ -66,8 +65,7 @@ Details for every open item are in **`docs/BACKLOG.md`**. In order:
 2. **User + planner:** play-test the clock-setting help pilot and Stages 8a and 8b.
 3. **User:**
    - play-test all islands;
-   - record the phrases listed in BACKLOG;
-   - after the clock is approved, delete `legacy/`.
+   - record the phrases listed in BACKLOG.
 4. **Later:** Stage 2b (letter tracing, print first, D13); `clock.digital` (BACKLOG).
 
 ## Commands

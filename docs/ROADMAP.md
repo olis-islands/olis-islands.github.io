@@ -11,7 +11,7 @@ Sequential, done by the planner alone, because it defines the contracts builders
 | Task | Status | Output |
 |---|---|---|
 | Process docs | ✅ | `CLAUDE.md`, `docs/PLAYBOOK.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DECISIONS.md`, `RESEARCH.md`, `specs/TEMPLATE.md`, `.claude/agents/` |
-| Move legacy prototype out of the root | ✅ | `legacy/` |
+| Move legacy prototype out of the root | ✅ | removed from the repo 2026-12-03 (still in git history) |
 | Tooling: Vite + React + TS strict, ESLint, Vitest, Playwright, PWA | ✅ | config files, `npm run check`, `npm run e2e` |
 | Core contracts and round engine | ✅ | `src/core/engine/` |
 | Profiles + progress storage (IndexedDB) | ✅ | `src/core/storage/`, `src/core/progress/` |
@@ -33,7 +33,8 @@ Sequential, done by the planner alone, because it defines the contracts builders
 | User play-test and approval | ⏳ |
 | User records the 91 phrases | ⏳ |
 | Merge to `main` | ✅ PR #1 |
-| Delete `legacy/`, deploy to GitHub Pages | ⏳ needs user approval |
+| Delete `legacy/` | ✅ 2026-12-03 |
+| Deploy to GitHub Pages | ✅ D20 |
 
 ## Stage 2 – Hebrew: letters (kindergarten – 1st grade) ✅ built
 Spec approved 2026-10-29: `docs/specs/hebrew-letters.md`. T0 ✅ · T1 content ✅ · T2 generators ✅ · T3 games ✅ (built in parallel) · T4 wiring + E2E + screenshots ✅ · user play-test ⏳ · 324 recordings ⏳.

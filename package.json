@@ -13,7 +13,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm run test"
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "db:start": "npx --yes supabase@3.5.0 start -x realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
+    "db:test": "npx --yes supabase@3.5.0 db reset && npx --yes supabase@3.5.0 test db && bash supabase/usage-tests/usage-queries.sh",
+    "db:stop": "npx --yes supabase@3.5.0 stop"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-hebrew": "^5.3.0",

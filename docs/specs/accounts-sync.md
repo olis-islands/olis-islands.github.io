@@ -118,6 +118,46 @@ Computed on the server from `received_at` (not the device's clock): daily and we
 
 All touch shared code, so the planner does them; builders are not used.
 
+## Backend: run, test, apply (T1)
+
+Files: `supabase/migrations/*_accounts_sync.sql` (schema, rights, row-level security, caps, `delete_my_account`),
+`supabase/tests/accounts_sync.test.sql` (63 access-rule checks, pgTAP), `docs/usage-queries.sql` (statistics),
+`supabase/usage-tests/` (seed data and expected output for those queries).
+
+**Run the tests locally** (needs Docker; no keys or accounts):
+
+```
+npm run db:start   # local database and auth only
+npm run db:test    # resets the local database, runs the migration, the access-rule tests and the statistics queries
+npm run db:stop
+```
+
+CI runs the same two commands in the `Backend rules` job. It needs no secrets. Two real users are made inside the tests with the
+real `authenticated` and `anon` roles and sign-in claims. The tests were checked to fail when a rule is loosened (an update right on
+`events`, a read right for `anon`, row-level security off on `consents`).
+
+**Apply to the hosted project** (owner only, never an agent; needs the owner's own CLI login and database password, which are not in the repo):
+
+```
+npx supabase@3.5.0 link --project-ref <project-ref>
+npx supabase@3.5.0 db push --dry-run   # read the list first
+npx supabase@3.5.0 db push
+```
+
+After applying: in the dashboard, set Authentication to email code (OTP) sign-in, turn off other providers and public sign-ups you
+do not want, and run `docs/usage-queries.sql` in the SQL editor.
+
+**Not promised by this task:**
+- Nothing was run against the hosted project; its own settings (auth providers, email sender, rate limits, backups, region) are not covered.
+- Tests run on the local Postgres 17 stack. The hosted project may differ in version or in default rights set by the platform; the
+  migration removes them, and the privilege checks in the tests are worth re-running there with `supabase db lint` and the dashboard's
+  security advisor.
+- A parent can still send false events for their own children (accepted above). Sizes are capped, not rate limited.
+- Consents can be inserted once and not changed; a new policy version will need its own migration and rule.
+- The 50,000-event check counts the account's events once per insert statement. That is fast at this size; revisit if the cap grows.
+- "Rounds started" is not stored: the app saves a round when it ends.
+- Tested only by SQL. The real HTTP API (PostgREST) and the client library are not exercised until T2.
+
 ## Out of scope
 
 Daily summary email and feedback links (T4, later spec); live sync between open devices; compaction of old events; backup import; child-facing sign-in; any analytics service other than the backend's own database.

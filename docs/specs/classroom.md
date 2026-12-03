@@ -13,6 +13,7 @@ sync, PR #42) does not change.
 
 ## Decisions taken by the owner (2026-12-03)
 
+- Names are entered one by one in Settings. The area is called "הגדרות כיתה".
 - One computer per kindergarten, local only.
 - Children are always in the same group; a teacher changes group members in Settings, not during play.
 - Progress belongs to the group. Editing the members keeps the group's progress. A new group starts fresh; an archived
@@ -25,7 +26,7 @@ sync, PR #42) does not change.
    The picture comes from a built-in set (animals and objects), unique per group. No photos of children.
    At most 20 groups per computer.
 2. **Set up once**, in the adult area ("הגדרות כיתה") behind a teacher PIN: add a group, choose a picture, type or paste
-   the names, edit or archive at any time. The PIN is a number the teacher sets on first use.
+   the names one by one (decided by the owner), edit or archive at any time. The PIN is a number the teacher sets on first use.
 3. **Every visit:** the children see the group pictures and tap their own. No sign-in. The play screens show the group's
    picture and names ("who is playing").
 4. **Progress per group:** the existing engine is unchanged. A group is a profile with extra fields. Stars, stickers,
@@ -80,6 +81,4 @@ sync, PR #42) does not change.
 
 ## Open for the owner
 
-- Roster entry: paste a list of names for a group (recommended) or one by one.
-- The Hebrew name of the area ("הגדרות כיתה").
 - Whether a school will later need sync between two computers.

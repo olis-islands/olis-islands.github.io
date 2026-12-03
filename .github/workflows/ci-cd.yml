@@ -28,6 +28,16 @@ jobs:
       - uses: ./.github/actions/deps
       - run: npm run check
 
+  backend:
+    name: Backend rules (Supabase, local)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deps
+      # Local database and auth only, in Docker: no secrets and no hosted project.
+      - run: npm run db:start
+      - run: npm run db:test
+
   e2e:
     name: E2E (Playwright) and site build
     runs-on: ubuntu-latest
@@ -58,7 +68,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [check, e2e]
+    needs: [check, backend, e2e]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

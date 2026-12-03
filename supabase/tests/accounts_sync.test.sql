@@ -1,4 +1,5 @@
 -- Access-rule tests for accounts and sync (docs/specs/accounts-sync.md). Run: npm run db:test
+-- Remote runs set tests.event_cap (for example 500) so the cap test stays light; see supabase/tests/make-remote-test.sh.
 -- Two real users (A, B) are made in auth.users; each check runs under the same database role and JWT claims that
 -- the API sets for a signed-in or anonymous caller. Everything is rolled back at the end.
 begin;
@@ -29,6 +30,29 @@ begin
 end $$;
 grant usage on schema tests to anon, authenticated;
 grant execute on all functions in schema tests to anon, authenticated;
+
+-- The event cap under test: 50,000 by default. A remote run sets tests.event_cap to a small number; then the cap function is
+-- replaced here, inside this rolled-back transaction, with the same logic and that number.
+select set_config('tests.cap', coalesce(nullif(current_setting('tests.event_cap', true), ''), '50000'), true);
+do $$
+declare c int := current_setting('tests.cap')::int;
+begin
+  if c <> 50000 then
+    execute format($f$
+      create or replace function private.cap_events() returns trigger
+      language plpgsql security definer set search_path = '' as $b$
+      declare o uuid;
+      begin
+        for o in select distinct owner_id from inserted order by 1 loop
+          perform pg_advisory_xact_lock(hashtextextended('events:' || o::text, 0));
+          if (select count(*) from public.events where owner_id = o) > %s then
+            raise exception 'event limit reached' using errcode = 'check_violation';
+          end if;
+        end loop;
+        return null;
+      end $b$;$f$, c);
+  end if;
+end $$;
 
 insert into auth.users (id, instance_id, aud, role, email) values
   ('aaaaaaaa-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'a@test.local'),
@@ -174,10 +198,10 @@ select tests.back();
 
 insert into public.events (owner_id, id, profile_id, kind, at)
   select 'aaaaaaaa-0000-0000-0000-000000000001', gen_random_uuid(), 'a1000000-0000-0000-0000-000000000001', 'play', now()
-  from generate_series(1, 49998);                       -- A now has 2 + 49,998 = 50,000
+  from generate_series(1, current_setting('tests.cap')::int - 2);   -- A now has exactly the cap (2 events already existed)
 select tests.become('aaaaaaaa-0000-0000-0000-000000000001');
 select throws_ok($$insert into public.events (id, profile_id, kind, at) values (gen_random_uuid(), 'a1000000-0000-0000-0000-000000000001', 'play', now())$$,
-  '23514', null, 'event 50,001 is refused');
+  '23514', null, 'the event over the cap is refused');
 select tests.back();
 select tests.become('bbbbbbbb-0000-0000-0000-000000000002');
 select lives_ok($$insert into public.events (id, profile_id, kind, at) values (gen_random_uuid(), 'b1000000-0000-0000-0000-000000000001', 'play', now())$$,

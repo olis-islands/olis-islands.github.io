@@ -136,6 +136,11 @@ CI runs the same two commands in the `Backend rules` job. It needs no secrets. T
 real `authenticated` and `anon` roles and sign-in claims. The tests were checked to fail when a rule is loosened (an update right on
 `events`, a read right for `anon`, row-level security off on `consents`).
 
+**Light check on the hosted project** (owner only, never an agent): `npm run db:remote-file` writes `supabase/remote/accounts_sync.remote.sql`
+(the same 63 checks, event cap 500 instead of 50,000, wrapped in `begin … rollback`). Enable the `pgtap` extension, paste the whole file
+into the SQL Editor and run. Expected last result: `passed 63, total 63, failed 0`. Nothing stays in the project. The full 50,000-event
+check runs only locally and in CI (`tests.event_cap` sets the cap).
+
 **Apply to the hosted project** (owner only, never an agent; needs the owner's own CLI login and database password, which are not in the repo):
 
 ```

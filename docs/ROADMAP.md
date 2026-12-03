@@ -11,7 +11,7 @@ Sequential, done by the planner alone, because it defines the contracts builders
 | Task | Status | Output |
 |---|---|---|
 | Process docs | ✅ | `CLAUDE.md`, `docs/PLAYBOOK.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DECISIONS.md`, `RESEARCH.md`, `specs/TEMPLATE.md`, `.claude/agents/` |
-| Move legacy prototype out of the root | ✅ | `legacy/` |
+| Move legacy prototype out of the root | ✅ | removed from the repo 2026-12-03 (still in git history) |
 | Tooling: Vite + React + TS strict, ESLint, Vitest, Playwright, PWA | ✅ | config files, `npm run check`, `npm run e2e` |
 | Core contracts and round engine | ✅ | `src/core/engine/` |
 | Profiles + progress storage (IndexedDB) | ✅ | `src/core/storage/`, `src/core/progress/` |
@@ -33,7 +33,8 @@ Sequential, done by the planner alone, because it defines the contracts builders
 | User play-test and approval | ⏳ |
 | User records the 91 phrases | ⏳ |
 | Merge to `main` | ✅ PR #1 |
-| Delete `legacy/`, deploy to GitHub Pages | ⏳ needs user approval |
+| Delete `legacy/` | ✅ 2026-12-03 |
+| Deploy to GitHub Pages | ✅ D20 |
 
 ## Stage 2 – Hebrew: letters (kindergarten – 1st grade) ✅ built
 Spec approved 2026-10-29: `docs/specs/hebrew-letters.md`. T0 ✅ · T1 content ✅ · T2 generators ✅ · T3 games ✅ (built in parallel) · T4 wiring + E2E + screenshots ✅ · user play-test ⏳ · 324 recordings ⏳.
@@ -120,6 +121,39 @@ T4 name lookup + web (grade 5) ✅ PR #32 · T5 route (grade 3) ✅ PR #33 · T6
 
 ## Stage 9 – Accounts, sync and usage data 🟡 (D27, `docs/specs/accounts-sync.md`)
 T0 event log and fold ⬜ · **T1 backend schema, access rules, tests, statistics SQL ✅ built and tested locally; owner applies it to the hosted project** · T2 sign-in and sync engine ⬜ · T3 parents' area ⬜ · T4 daily email ⬜.
+
+## Classroom use 📝 spec drafted, waiting for approval
+
+`docs/specs/classroom.md` (D29): one shared computer, local only. The player is a group (picture + first names); progress
+belongs to the group; the teacher sets groups up once in Settings behind a PIN; a daily report with date and hours.
+P2 class mode (group profiles, picker, PIN, class device behaviour) → P3 reports (daily report, group summary, print/CSV,
+weekly export reminder). Replaces the earlier idea of class accounts on the server.
+
+## Future – Suggest another game after five rounds ⬜
+
+After a child has played the same game five times in a row, a pop-up asks whether to switch to another game.
+It appears only after the stars of the round are shown. Two big buttons: one goes back to the island, one stays
+and plays again. Needs a short spec: where the count lives (per session, not stored), what "in a row" means,
+and the spoken phrases (with phrase IDs, so Oli can say it).
+
+## Future – Parent feedback at the end of a session ⬜
+
+Needs design before any building. Questions to settle: when a session ends (leaving a game, closing the app, or a
+timeout), where the parent answers (behind the parents' gate, D18), what is asked (a few quick taps, optional), where
+the answer is stored (per profile; synced once accounts exist, D27) and how it appears in the usage statistics.
+See the stage 9 plan in `docs/specs/accounts-sync.md`.
+
+## Future – Measurement and free quality tools ⬜
+
+Decision needed first: **Google Analytics is not planned** (CLAUDE.md forbids third-party analytics for children, and
+its terms bar use on services aimed at children under 13). Usage numbers come from our own events (stage 9, D27).
+Free tools to consider, one small task each:
+- Accessibility: axe-core inside the Playwright tests (contrast, labels, keyboard); Lighthouse CI on every PR (accessibility, performance, PWA).
+- Size and speed: `size-limit` (fails a PR when the bundle grows too much); Web Vitals measured in tests, not sent anywhere.
+- Safety: Dependabot (dependency updates) and CodeQL (code scanning), both free on GitHub.
+- Look: Playwright screenshot comparison for the first screen and one game per island (light, dark, 390px).
+- Errors: a local error log shown on the parents' page; a hosted error service only if it can run without personal data.
+- Optional later, self-hosted only: Umami or GoatCounter for page counts, if we ever want numbers from guests (needs the owner's opt-in decision).
 
 ## Future – Light/dark theme toggle ⬜
 

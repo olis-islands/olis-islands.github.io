@@ -41,6 +41,7 @@ computer-first with touch support.
 | Recording studio | ✅ dev-only | `#/studio` under `npm run dev`; saves into `src/audio/he/` (D12) without refreshing the studio when a take changes |
 | Hebrew letters island | ✅ built, ⏳ awaiting user play-test | 13 skills, 3 game components, 190 words; spec `docs/specs/hebrew-letters.md`; 0 of 324 phrases recorded |
 | Reading island | ✅ built, ⏳ awaiting user play-test | 11 skills (5 nikud signs, build, word/sentence reading, cloze, story order, 5 read-along books); spec `docs/specs/reading.md`; ~273 phrases to record |
+| Classroom use | 📝 draft, ⏳ awaiting spec approval | D29; spec `docs/specs/classroom.md`: one shared computer, groups as profiles, daily report; no implementation yet |
 | Accounts, sync and usage data | 📝 draft spec; T1 backend ✅ built locally (PR `stage9/backend-schema`), not applied to the hosted project | D27; spec `docs/specs/accounts-sync.md`. `supabase/` has the migration and 63 access-rule tests (`npm run db:test`, also in CI); statistics SQL in `docs/usage-queries.sql`. No client code yet (T2) |
 | Audio unlock | ✅ built, ⏳ awaiting phone/tablet test | A speaker button beside Oli on the first screen, and the first tap or key press anywhere unlocks sound silently (`src/app/AudioGate.tsx`, `unlockAudio` in `audio.ts`); no covering screen. An automatic instruction asked for before the tap is said after it. Plays through the iPhone silent switch via `audioSession`. E2E runs with autoplay allowed except `e2e/audio-gate.spec.ts` |
 | Shared pick UI | ✅ | `src/ui/pick/` — `PickGame`, `SayButton`, `Objects`, `PickQ` (D14) |
@@ -51,7 +52,6 @@ computer-first with touch support.
 | Coding expansion (3–6) | ✅ merged, ⏳ awaiting user play-test | Eight skills; spec `docs/specs/coding-grade3-6.md`; PR #20 |
 | Networks island | ✅ built (9 of 9 games), ⏳ content review + play-test | Spec `docs/specs/networks.md` approved 2026-11-20 (D28). On the map (advanced group, 📡). Delivery (grade 1), packets and route (grade 3), retry and firewall (grade 4, firewall with Oli's help), name lookup and web request (grade 5), locked message (with a password safety line) and network detective (grade 6); original art, no core changes. Content review applied to all nine, with the owner's wording choices (2026-11-23). 102 new texts to record |
 | English island | ✅ built, ⏳ awaiting user play-test | 13 skills (Pre-A1 → early A1), English by browser voice (D17), Andika font, LTR; 16 Hebrew instructions to record | `comingSoon` stubs in `src/subjects/*/index.ts` |
-| Legacy prototype | 📦 `legacy/` | Reference only; delete once the user approves the clock island |
 | Hosting & CI/CD | ✅ set up | GitHub Pages at https://olis-islands.github.io/ (D20, D22). `.github/workflows/ci-cd.yml`: check + E2E on every PR, deploy on merge to `main`. One-time repo setup: `scripts/setup-pages.sh` |
 | Git | ✅ | Networks spec merged (PR #23). Networks games on stacked PRs: delivery #28, packets + retry #29, firewall #30, name lookup + web #32, route #33, privacy #34, detective on `island/networks/detective` |
 
@@ -66,8 +66,7 @@ Details for every open item are in **`docs/BACKLOG.md`**. In order:
 2. **User + planner:** play-test the clock-setting help pilot and Stages 8a and 8b.
 3. **User:**
    - play-test all islands;
-   - record the phrases listed in BACKLOG;
-   - after the clock is approved, delete `legacy/`.
+   - record the phrases listed in BACKLOG.
 4. **Later:** Stage 2b (letter tracing, print first, D13); `clock.digital` (BACKLOG).
 
 ## Commands

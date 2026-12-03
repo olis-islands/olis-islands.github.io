@@ -74,7 +74,6 @@ src/
   subjects/   one folder per island (clock, hebrew, math, english), each self-registering
   tools/      recording studio
   audio/he/   recordings, named by phrase ID
-legacy/       original static prototype, kept for reference until the clock island fully replaces it
 docs/         roadmap, decisions, specs
 ```
 

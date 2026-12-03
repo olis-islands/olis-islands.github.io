@@ -5,8 +5,10 @@ Open work that is not a roadmap stage, so any agent (or the user, another day) c
 
 ## Waiting for the user
 
+- **Approve the classroom spec** (`docs/specs/classroom.md`): groups as profiles on one local computer, daily report. Answer its open questions (roster entry, Hebrew name of the area).
+- **Supabase (home accounts):** send the Project URL and the publishable key (never the secret key); merge PR #42 when its checks are green; decide before real families: Pro plan (backups, no pause), a custom email sender, and a legal check (D27).
 - **Play-test Oli's clock-setting help pilot** before expanding help to other games (`docs/specs/oli-help.md`).
-- **Play-test and approve** the clock, letters, reading, numbers, thinking, English and coding islands. After the clock is approved, delete `legacy/`.
+- **Play-test and approve** the clock, letters, reading, numbers, thinking, English and coding islands.
 - **Record in the studio** (`npm run dev` → `#/studio`):
   - **The mascot is now אוֹלִי (D21).** Re-record the 25 phrases that say his name: `app.hello`, `clock.day.wake`, and the read-along books (titles, pages and questions of butterfly, elephant, winter, kindergarten and key). They show as missing in the studio.
   - Re-record these: `hebrew.word.afroax` (אֶפְרוֹחַ), `hebrew.word.anav` (עֵנָב) and `hebrew.word.axavish` (עַכָּבִישׁ, said "akavish"). Their old takes were removed. Also the winter book's page 3 and its first question (`reading.book.winter.2` and `.q0`: "חָבַשׁ כּוֹבַע וְכָרַךְ צָעִיף"). Also `hebrew.word.nora` (now נוּרָה), `hebrew.word.sear` (שֵׂעָר, not שַׂעַר), the letter ק if it was said "kof" (now קוּף), the kangaroo syllables (קֶנְ־גּוּ־רוּ), and דְּלַעַת if it was said "dal'at".

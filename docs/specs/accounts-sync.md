@@ -140,6 +140,9 @@ real `authenticated` and `anon` roles and sign-in claims. The tests were checked
 (the same 63 checks, event cap 500 instead of 50,000, wrapped in `begin … rollback`). Enable the `pgtap` extension, paste the whole file
 into the SQL Editor and run. Expected last result: `passed 63, total 63, failed 0`. Nothing stays in the project. The full 50,000-event
 check runs only locally and in CI (`tests.event_cap` sets the cap).
+It deletes nothing that exists: it makes two fake users inside a transaction and rolls back. Re-run it after every migration applied to the hosted project (rights, caps, policies), or after a platform change you suspect. Record each run here.
+
+- 2026-12-03, owner, hosted project: passed 63, total 63, failed 0.
 
 **Apply to the hosted project** (owner only, never an agent; needs the owner's own CLI login and database password, which are not in the repo):
 

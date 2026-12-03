@@ -79,6 +79,7 @@ Read your own diff top to bottom as a reviewer would and answer each:
 - [ ] Works in dark mode, RTL, keyboard-only, and at 390px width?
 - [ ] Phrases: every ID exists, appears in the studio, and reads naturally aloud?
 - [ ] Tests would fail if the logic were broken (not just "renders without crashing")?
+- [ ] Added, removed or renamed a game or skill? Run `npm run qa:map` and commit `qa/test-map.csv` (the manual-QA map).
 - [ ] `CLAUDE.md` "Current state", `docs/ROADMAP.md` updated if status changed?
 
 ## 5. Report

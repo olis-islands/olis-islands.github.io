@@ -8,6 +8,7 @@ Open work that is not a roadmap stage, so any agent (or the user, another day) c
 - **Approve the classroom spec** (`docs/specs/classroom.md`): groups as profiles on one local computer, daily report. Answer its open questions (roster entry, Hebrew name of the area).
 - **Supabase (home accounts):** send the Project URL and the publishable key (never the secret key); merge PR #42 when its checks are green; decide before real families: Pro plan (backups, no pause), a custom email sender, and a legal check (D27).
 - **Play-test Oli's clock-setting help pilot** before expanding help to other games (`docs/specs/oli-help.md`).
+- **Manual QA:** a QA tester now plays every game from `qa/test-map.csv` (see `qa/README.md`) and records results in the Google Sheet. Share the Google Sheet (linked in `qa/README.md`) with them.
 - **Play-test and approve** the clock, letters, reading, numbers, thinking, English and coding islands.
 - **Record in the studio** (`npm run dev` → `#/studio`):
   - **The mascot is now אוֹלִי (D21).** Re-record the 25 phrases that say his name: `app.hello`, `clock.day.wake`, and the read-along books (titles, pages and questions of butterfly, elephant, winter, kindergarten and key). They show as missing in the studio.
@@ -30,6 +31,10 @@ Words left as they are by choice, flagged for the user:
 When content changes, check new words the same way: WebSearch with `allowed_domains: ["hebrew-academy.org.il"]`. The page title shows the pointed form.
 
 ## Small follow-ups
+
+- **Global dark-mode toggle:** one app-wide switch (system / light / dark) in the top bar or parents page, not per game. Today dark mode follows only the OS (`src/ui/theme.css`). QA tests it once per screen until then.
+- **QA question id:** rounds use `Math.random` (`PlayScreen.tsx`), 6 questions per round, with no id on screen, so a tester cannot name the exact question. Proposal: a `?qa=1` flag that shows the question's `itemKey` and a replayable seed. Needs planner approval (touches `src/app`).
+- **Oli help beyond clock and firewall:** the QA sheet collects `needs_oli_help` per game; decide from it (`docs/specs/oli-help.md`).
 
 - **Clock island, `clock.digital` (grade 3, user's choice 2026-11-10):** digital 12- and 24-hour time and durations in whole hours and minutes (new curriculum G3 p.18–19, docs/RESEARCH.md). A small spec addendum to `docs/specs/clock.md`, then one builder.
 - **Link preview image:** `public/og.png` is rendered from `scripts/og.html` with `node scripts/make-og.mjs`. Re-render after changing the owl or the title.

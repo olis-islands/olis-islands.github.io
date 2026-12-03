@@ -5,6 +5,8 @@ Open work that is not a roadmap stage, so any agent (or the user, another day) c
 
 ## Waiting for the user
 
+- **Approve the classroom spec** (`docs/specs/classroom.md`): groups as profiles on one local computer, daily report. Answer its open questions (roster entry, Hebrew name of the area).
+- **Supabase (home accounts):** send the Project URL and the publishable key (never the secret key); merge PR #42 when its checks are green; decide before real families: Pro plan (backups, no pause), a custom email sender, and a legal check (D27).
 - **Play-test Oli's clock-setting help pilot** before expanding help to other games (`docs/specs/oli-help.md`).
 - **Play-test and approve** the clock, letters, reading, numbers, thinking, English and coding islands.
 - **Record in the studio** (`npm run dev` → `#/studio`):

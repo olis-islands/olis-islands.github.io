@@ -124,3 +124,5 @@ simulation games for grades 1, 3, 3, 4, 4, 5, 5, 6, 6 in the advanced map group,
 example for now. Packets reuse the reading island's order mechanic unless a picture is needed. The detective game needs
 all four checks before an answer counts. The privacy game ends with a separate "ask a trusted adult" line. Release needs
 a full Opus content review, the owner's play-test and one manual offline check.
+
+**D29 · 2026-12-03 · user** — Classroom use. A kindergarten uses the app on one shared computer, fully local: no account, no cloud, no sync. The player is a **group** of 1 to 6 children, stored as a profile with a picture and the children's first names; progress belongs to the group and survives editing its members. Each play event keeps a snapshot of the members' names, and the teacher gets a daily report with date and hours. A teacher PIN guards the adult area, and Class device mode never reopens the last group. Home accounts (D27) are unchanged, and no class accounts or server caps are planned. Spec: `docs/specs/classroom.md`.

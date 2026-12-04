@@ -15,4 +15,4 @@ Changing `Code.gs` later: edit it here, paste it into the script editor, and Dep
 
 Notes
 - The token is not a secret: it ships in the public site. It, the known-key check and the hourly limit (60 rows) only stop stray posts.
-- The script writes columns A to G only. The routine's columns H to K are never written here.
+- The script writes columns A to G only. The routine's columns H to L are never written here.

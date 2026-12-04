@@ -1,7 +1,7 @@
 // Oli's Islands QA reports (docs/specs/qa-automation.md, D31).
 // Bound to the QA sheet; deploy as a web app: Execute as "Me", Who has access "Anyone".
 // Setup: Project settings > Script properties > QA_TOKEN = the same value as the build setting VITE_QA_REPORT_TOKEN.
-// It adds one row to the "Reports" tab (columns A to G) and does nothing else. The routine's columns (H to K) are never written here.
+// It adds one row to the "Reports" tab (columns A to G) and does nothing else. The routine's columns (H to L) are never written here.
 
 var MAX_TEXT = 500
 var MAX_PER_HOUR = 60

@@ -1,0 +1,26 @@
+id,area,check,how,expected
+X01,Profiles,Create a profile (name / avatar / grade),#/profiles,Profile is created and the world map opens
+X02,Profiles,Switch between two profiles,Top bar,Progress and stickers are separate per profile
+X03,Profiles,Open any #/play link with no profile,Fresh browser,Redirects to #/profiles
+X04,Map,Island layout at 320 / 390 / 1280px,Resize the browser,Islands sit in circles with no overlap; base group first then advanced
+X05,Map,Hover or tap an island,Map,Island name is spoken; mastered/total shows on each island
+X06,Island path,"Start here" star and challenge tag,Island screen,First unmastered skill at or above grade-1 is marked; no skill is locked
+X07,Play,Full round of a game,Any game,~6 questions then stars; a wrong answer gives a hint and another try with no negative message
+X08,Play,Replay the instruction,Click the owl,Instruction is spoken again
+X09,Play,Keyboard only,Tab / Enter / Space,Every game can be played without a mouse
+X10,Play,Touch targets,390px / phone,Buttons are at least 64px and easy to hit
+X11,Sticker book,Earn a sticker by mastering a skill (2 good rounds),Play a skill twice,Sticker appears in #/stickers; unearned ones are grey (143 in total)
+X12,Timed arena,Math table and percent arenas,#/play/math/math.table/arena and math.percent/percent-arena,Bar empties with no ticking or red; personal best is saved; no stars or mastery from it
+X13,Oli help,Clock set game and networks firewall,clock.*/set and networks.firewall,Help menu is text-only and works offline
+X14,Parents,Gate (number in words),#/parents,Wrong answer does not open; correct answer opens
+X15,Parents,Summary and "what to practise",Parents page,Counts match what the child played
+X16,Parents,"Already knows this" on a skill,Parents page,Skill counts as known; "start here" moves on
+X17,Parents,Reset progress and delete child,Parents page settings,Typed-name confirmation is required
+X18,Backup,Download a backup and restore it,Parents page,Progress returns exactly; a wrong-version or malformed file is rejected with a clear message
+X19,Dark mode,Switch the OS or browser to dark (no in-app toggle yet),OS setting,All screens readable; checked once per screen not per game
+X20,Reduced motion,Turn on reduced motion,OS setting,No smooth scrolling or large animation
+X21,Audio,First tap unlocks sound,Phone and tablet,No covering screen; sound plays; plays through the iPhone silent switch
+X22,Audio,Missing recording falls back to the browser voice,Any island with unrecorded phrases,Phrase is still spoken by the browser voice
+X23,English island,Left-to-right layout and Andika font,#/island/english,LTR inside an RTL app; English is spoken by the browser voice
+X24,PWA,Install and open offline,Browser install,App opens with no network
+X25,Routes,Dev-only studio is absent on the live site,#/studio,Redirects to the map

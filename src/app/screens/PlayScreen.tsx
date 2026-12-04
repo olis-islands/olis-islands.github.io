@@ -12,6 +12,7 @@ import { Mascot, type Mood } from '../../ui/Mascot'
 import { OliHelp } from '../../ui/OliHelp'
 import { StickerProgress, goodRounds } from '../../ui/StickerProgress'
 import { findIsland, findSkill } from '../islands'
+import { QaBadge, QaReport, qaQuestionId, qaReportConfig, qaReportEnabled, useQaMode } from '../qa'
 import { TopBar } from '../TopBar'
 import { SprintRound } from './SprintRound'
 
@@ -43,6 +44,8 @@ function Round({ island, skill, game }: { island: IslandDef; skill: SkillDef; ga
   const [feedback, setFeedback] = useState<{ id: string; mood: Mood } | null>(null)
   const [result, setResult] = useState<{ stars: Stars; newlyMastered: boolean } | null>(null)
   const busy = useRef(false)
+  const qa = useQaMode()
+  const reportConfig = qaReportConfig()
 
   useEffect(() => {
     if (s.done) return
@@ -108,6 +111,8 @@ function Round({ island, skill, game }: { island: IslandDef; skill: SkillDef; ga
         <Game key={`${s.index}:${s.question.itemKey}`} question={s.question} aid={s.aid} onAttempt={onAttempt} />
         <div className="fb" aria-live="polite">{feedback && phrases[feedback.id]}</div>
       </div>
+      {qa && <QaBadge id={qaQuestionId(skill.id, game.id, s.question.itemKey)} n={s.index + 1} total={s.length} />}
+      {qaReportEnabled(reportConfig, qa) && <QaReport key={qaQuestionId(skill.id, game.id, s.question.itemKey)} config={reportConfig} gameKey={`${skill.id}/${game.id}`} questionId={qaQuestionId(skill.id, game.id, s.question.itemKey)} />}
       <div style={{ marginTop: 16 }}>
         {game.help
           ? <OliHelp key={`${s.index}:${s.question.itemKey}`} mood={feedback?.mood ?? 'idle'}

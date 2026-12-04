@@ -33,7 +33,7 @@ When content changes, check new words the same way: WebSearch with `allowed_doma
 ## Small follow-ups
 
 - **Global dark-mode toggle:** one app-wide switch (system / light / dark) in the top bar or parents page, not per game. Today dark mode follows only the OS (`src/ui/theme.css`). QA tests it once per screen until then.
-- **Schedule the QA routine** (`docs/specs/qa-automation.md`, D30): create it with the `schedule` skill after the user approves the spec and the sheet is shared with the tester.
+- **Finish the QA reporting loop** (`qa/apps-script/README.md`): deploy the script, set the repository variables `QA_REPORT_URL` and `QA_REPORT_TOKEN`, share the sheet with the tester, then schedule the routine (`qa/routine.md`) with the `schedule` skill.
 - **Oli help beyond clock and firewall:** the QA sheet collects `needs_oli_help` per game; decide from it (`docs/specs/oli-help.md`).
 
 - **Clock island, `clock.digital` (grade 3, user's choice 2026-11-10):** digital 12- and 24-hour time and durations in whole hours and minutes (new curriculum G3 p.18–19, docs/RESEARCH.md). A small spec addendum to `docs/specs/clock.md`, then one builder.

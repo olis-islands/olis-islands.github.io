@@ -5,6 +5,8 @@ Files in this folder:
 | File | What it is |
 |---|---|
 | `test-map.csv` | One row per game (about 276), in the order a child meets them. **Generated** from the code with `npm run qa:map`; never edit by hand. A unit test fails if it is stale |
+| `apps-script/` | The Google Apps Script that receives problem reports (setup in its README) |
+| `routine.md` | The prompt of the scheduled routine |
 | `cross-cutting.csv` | Checks that are not a single game (profiles, parents page, backup, dark mode, audio, PWA…). Hand-written |
 
 Google Sheet (the QA working copy): https://docs.google.com/spreadsheets/d/1Tdj_EPdU_A2ORshjyEejromV8Qmbk2XoipartFFDD2A/edit
@@ -24,7 +26,8 @@ Tabs: `README`, `Tests` (the map in columns A to P plus the tester columns Q to 
    - `needs_oli_help`: Yes or Maybe if a child could get stuck and would benefit from a text-only help menu like the clock-setting pilot (`docs/specs/oli-help.md`);
    - Hebrew has correct nikud; the English island is left-to-right and spoken by the browser voice.
 4. Questions are drawn at random each round. Links in `deep_link` end in `?qa=1`, which shows a badge like `QA 3/6 · clock.half/read#h:3:30` under each question (click to copy). Paste that id in `question_seen` and in every bug report. If the link sent you to the profile screen, create a profile once and open the link again.
-5. Record the result in the `Tests` tab on the game's row (`<skill>/<game>`). Statuses: Not run, Pass, Fail, Blocked. For a bug, put the key, the browser or device and what you saw in the notes or the bug link.
+5. To report a problem, press **Report a problem** under the question (it exists only with `?qa=1` in a build that has the report script). Write what went wrong in a sentence or two; the game, the exact question and your device are added for you, and a row appears in the `Reports` tab.
+6. Record the result in the `Tests` tab on the game's row (`<skill>/<game>`). Statuses: Not run, Pass, Fail, Blocked. For a bug, put the key, the browser or device and what you saw in the notes or the bug link.
 
 ## Keeping it current (developers)
 
@@ -33,4 +36,4 @@ Tabs: `README`, `Tests` (the map in columns A to P plus the tester columns Q to 
 
 ## Automation
 
-A scheduled routine keeps the sheet in sync and turns findings into BACKLOG items and draft fix PRs: see `docs/specs/qa-automation.md`.
+A scheduled routine keeps the sheet in sync and turns reports into BACKLOG items and draft fix PRs: see `docs/specs/qa-automation.md`. Its prompt is `qa/routine.md`. The report script and its one-time setup are in `qa/apps-script/`.

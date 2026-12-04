@@ -56,7 +56,12 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
       # Builds dist/ (playwright.config webServer) and tests that exact build.
+      # QA reports (D31): the script URL and token come from repository variables. If unset, the build has no report button.
       - run: npm run e2e
+        env:
+          VITE_QA_REPORT_URL: ${{ vars.QA_REPORT_URL }}
+          VITE_QA_REPORT_TOKEN: ${{ vars.QA_REPORT_TOKEN }}
+          VITE_APP_VERSION: ${{ github.sha }}
       - name: Keep the report when a test fails
         if: failure()
         uses: actions/upload-artifact@v4

@@ -9,7 +9,7 @@ Files in this folder:
 | `routine.md` | The prompt of the scheduled routine |
 | `cross-cutting.csv` | Checks that are not a single game (profiles, parents page, backup, dark mode, audio, PWA…). Hand-written |
 
-Google Sheet (the QA working copy): https://docs.google.com/spreadsheets/d/1Tdj_EPdU_A2ORshjyEejromV8Qmbk2XoipartFFDD2A/edit
+Google Sheet (the QA working copy): https://docs.google.com/spreadsheets/d/1TGPPsVp8Rb4yRjLqTzwiyzd4M20a25XQJkkkZh2CGn4/edit
 Tabs: `README`, `Tests` (the map in columns A to P plus the tester columns Q to AB, one row per key), `Cross-cutting`.
 
 ## How to test a game

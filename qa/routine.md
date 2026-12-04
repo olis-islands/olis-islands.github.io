@@ -1,6 +1,6 @@
 # QA routine: the prompt
 
-The scheduled Claude routine (docs/specs/qa-automation.md) runs this prompt. It needs: this repository, the GitHub CLI, and the Google Sheets connector. Sheet id: `1Tdj_EPdU_A2ORshjyEejromV8Qmbk2XoipartFFDD2A`.
+The scheduled Claude routine (docs/specs/qa-automation.md) runs this prompt. It needs: this repository, the GitHub CLI, and the Google Sheets connector. Sheet id: `1TGPPsVp8Rb4yRjLqTzwiyzd4M20a25XQJkkkZh2CGn4`.
 
 ```
 You are the QA routine for Oli's Islands. Follow docs/specs/qa-automation.md and CLAUDE.md exactly. Never merge a pull request and never push to main.

@@ -15,7 +15,7 @@ Tabs: `README`, `Tests` (the map in columns A to P plus the tester columns Q to 
 ## How to test a game
 
 1. Open https://olis-islands.github.io/ and create a profile (pick the grade you want to test as).
-2. Use the `deep_link` column to jump straight to a game. Nothing is locked, so any game opens. A link without a profile sends you to `#/profiles`.
+2. Use the `deep_link` column (a `HYPERLINK` formula built from the island and the key, so it is clickable and ends in `?qa=1`) to jump straight to a game. Nothing is locked, so any game opens. A link without a profile sends you to `#/profiles`.
 3. Play a full round (about 6 questions) and check:
    - the instruction is spoken and can be replayed by clicking the owl;
    - a wrong answer gives a hint and another try, with no negative message;

@@ -89,6 +89,7 @@ New reports are the rows whose `status` is empty. The header row is checked on e
 2. Compare by `key` (column A):
    - New key: append a row with status "Not run".
    - Changed map cell (A to P): update that cell only.
+   - `deep_link` (column O): a cell can carry a hidden hyperlink that differs from its text, and clicking then opens the old URL (without `?qa=1`). After writing a `deep_link` cell, clear its cell-level link (`userEnteredFormat.textFormat.link`) or set the link explicitly to the same `?qa=1` URL, and check the cell's hyperlink equals its text. The Sheets connector's value writes do not clear an old link by themselves.
    - Key gone from code: write "removed from code" in `notes`, keep the row and the tester's data.
 
 ### Job 2: triage new reports

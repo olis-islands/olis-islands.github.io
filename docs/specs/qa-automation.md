@@ -89,6 +89,7 @@ New reports are the rows whose `status` is empty. The header row is checked on e
 2. Compare by `key` (column A):
    - New key: append a row with status "Not run".
    - Changed map cell (A to P): update that cell only.
+   - `deep_link` (column O) is a formula, not text, so the link stays clickable and always has `?qa=1`: `=HYPERLINK("https://olis-islands.github.io/#/play/"&D<row>&"/"&A<row>&"?qa=1","https://olis-islands.github.io/#/play/"&D<row>&"/"&A<row>&"?qa=1")` (D = island, A = key). For a new or changed row write this formula (Sheets connector `update_formulas`), never a plain string. Compare it with `qa/test-map.csv` by its displayed value.
    - Key gone from code: write "removed from code" in `notes`, keep the row and the tester's data.
 
 ### Job 2: triage new reports

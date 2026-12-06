@@ -17,6 +17,7 @@
     "check": "npm run lint && npm run typecheck && npm run test",
     "db:start": "npx --yes supabase@3.5.0 start -x realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor",
     "db:test": "npx --yes supabase@3.5.0 db reset && npx --yes supabase@3.5.0 test db && bash supabase/usage-tests/usage-queries.sh",
+    "db:remote-file": "bash supabase/remote/make-remote-test.sh",
     "db:stop": "npx --yes supabase@3.5.0 stop"
   },
   "dependencies": {

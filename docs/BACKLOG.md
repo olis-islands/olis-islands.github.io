@@ -41,3 +41,8 @@ When content changes, check new words the same way: WebSearch with `allowed_doma
 - `src/subjects/coding/board.tsx` `RoboOli`: the eye colors `#fff` and `#1f2a5c` are hard-coded, the same as in `Mascot.tsx`. Move both to theme tokens.
 - **Coding island, Stage 8b (grades 3–6):** conditions, functions, variables, binary numbers, sorting and searching. Plan it after the user plays 8a.
 - **Later stage:** Stage 2b (letter tracing, print first).
+
+## QA reports triaged 2026-12-05
+
+- **design:** `math.count-10/how-many#count:3` (Reports row 3): objects (eggs) are laid out diagonally and are hard to count. Check the layout in `src/ui/pick/Objects.tsx` (planner area) for small counts.
+- Reports row 2 (`clock.hands/hands#hour@4:30`) was a tester's trial message, not a bug: no action.

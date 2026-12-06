@@ -46,3 +46,21 @@ When content changes, check new words the same way: WebSearch with `allowed_doma
 
 - **design:** `math.count-10/how-many#count:3` (Reports row 3): objects (eggs) are laid out diagonally and are hard to count. Check the layout in `src/ui/pick/Objects.tsx` (planner area) for small counts.
 - Reports row 2 (`clock.hands/hands#hour@4:30`) was a tester's trial message, not a bug: no action.
+
+## QA reports triaged 2026-12-06
+
+Reports rows 4–16. No code bugs; nothing fixed automatically.
+
+- **audio:** `clock.hands/hands#hour@2:30` (row 4): the recording of the hour hand's phrase is cut off, the end ("את השעות") is not heard. Re-record in the studio.
+- **audio:** `clock.quarter/match#11:45|4:15|4:30|7:15` (row 6): after a match the tester saw only a green screen and heard no sound (unsure if a sound is expected). Check whether a success sound or phrase should play.
+- **audio:** `math.count-10/how-many#count:2` (row 8) and `#count:1` (row 9): the "how many" phrase is unclear for the cows and the ice cream; the tester suggests clearer wording. One phrase covers the whole game, so re-record once.
+- **audio / content:** `math.numerals-10/match#num:5` (row 11): the number 5 is not read aloud; the tester suggests "press the picture with the same amount as shown here", then say "5". Decide whether this is intended.
+- **content:** `clock.day/day#day.sleep` (row 5): at 8:30 the small hand sits between 8 and 9, which may confuse a young child when asked to set 8:30. For the user to decide.
+- **content:** `hebrew.rhyme/rhyme#ner` (row 7): נמר and נשר as options are confusing next to נר. Review the distractors.
+- **content:** `math.numerals-10/hear-number#num:0` (row 10): suggested wording "לחצו על המספר" instead of "איפה המספר".
+- **content:** `math.stories-10/story#story:7-4` (row 12): suggested title "בואו נחשב כמה נשאר עכשיו".
+- **content:** `math.number-line/misplaced#mis:20:6:1` (row 13): add "not in the right place" to the instruction.
+- **design:** `math.splits-10/hidden#hide:7` (row 14): the tester did not understand the "hidden under the cup" game (pressed 7, answer was 3). The same game family is unclear to her. Needs a clearer instruction or an example.
+- **design:** `math.tens/tens#tens:90+10` (row 15): the spoken question is 90+10 but the screen shows the unit analogy 9+1 and nine coins, which is confusing. The generator shows this on purpose (`tensQuestion` in `src/subjects/math/generators.ts`); decide whether to keep the analogy line.
+- **design:** `math.divide/share#share:20÷4` (row 16): after a correct answer the exercise disappears too fast; suggest a few more seconds or a "continue" button.
+- **design:** `math.count-10/how-many#count:1` (row 9): a single ice cream looks bad on screen (layout in `src/ui/pick/Objects.tsx`, planner area).
